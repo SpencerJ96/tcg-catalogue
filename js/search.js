@@ -11,9 +11,23 @@ searchForm.addEventListener("submit", async function (event){
 	
 	resultsDiv.innerHTML= "";
 		for (const card of data){
+			const cardDiv = document.createElement("div");
+			
 			const cardImage = document.createElement("img");
 			cardImage.src = card.image + "/low.webp";
 			cardImage.alt = card.name;
-			resultsDiv.appendChild(cardImage); 
+			cardDiv.appendChild(cardImage); 
+			
+			const cardName = document.createElement("p");
+			cardName.textContent = card.name;
+			cardDiv.appendChild(cardName);
+
+			const cardNumber = document.createElement("p");
+			cardNumber.textContent = "#" + card.localId;
+			cardDiv.appendChild(cardNumber);
+			
+			resultsDiv.appendChild(cardDiv);
+
+			
 		}
 });
