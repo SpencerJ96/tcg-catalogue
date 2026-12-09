@@ -13,10 +13,16 @@ searchForm.addEventListener("submit", async function (event){
 		for (const card of data){
 			const cardDiv = document.createElement("div");
 			
+			if (card.image) {
 			const cardImage = document.createElement("img");
 			cardImage.src = card.image + "/low.webp";
 			cardImage.alt = card.name;
 			cardDiv.appendChild(cardImage); 
+			} else {
+				const imageError = document.createElement("p");
+				imageError.textContent = "No image available";
+				cardDiv.appendChild(imageError);
+			}
 			
 			const cardName = document.createElement("p");
 			cardName.textContent = card.name;
