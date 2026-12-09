@@ -12,9 +12,11 @@ searchForm.addEventListener("submit", async function (event){
 	resultsDiv.innerHTML= "";
 		for (const card of data){
 			const cardDiv = document.createElement("div");
+			cardDiv.className = "bg-white rounded-lg shadow p-2 text-center";
 			
 			if (card.image) {
 			const cardImage = document.createElement("img");
+			cardImage.className = "mx-auto";
 			cardImage.src = card.image + "/low.webp";
 			cardImage.alt = card.name;
 			cardDiv.appendChild(cardImage); 
