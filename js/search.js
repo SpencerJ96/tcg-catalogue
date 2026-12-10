@@ -11,30 +11,31 @@ searchForm.addEventListener("submit", async function (event){
 	
 	resultsDiv.innerHTML= "";
 		for (const card of data){
-			const cardDiv = document.createElement("div");
-			cardDiv.className = "bg-white rounded-lg shadow p-2 text-center";
+			const cardLink = document.createElement("a");
+			cardLink.href = "card.html?id=" + card.id;
+			cardLink.className = "bg-white rounded-lg shadow p-2 text-center";
 			
 			if (card.image) {
 			const cardImage = document.createElement("img");
 			cardImage.className = "mx-auto";
 			cardImage.src = card.image + "/low.webp";
 			cardImage.alt = card.name;
-			cardDiv.appendChild(cardImage); 
+			cardLink.appendChild(cardImage); 
 			} else {
 				const imageError = document.createElement("p");
 				imageError.textContent = "No image available";
-				cardDiv.appendChild(imageError);
+				cardLink.appendChild(imageError);
 			}
 			
 			const cardName = document.createElement("p");
 			cardName.textContent = card.name;
-			cardDiv.appendChild(cardName);
+			cardLink.appendChild(cardName);
 
 			const cardNumber = document.createElement("p");
 			cardNumber.textContent = "#" + card.localId;
-			cardDiv.appendChild(cardNumber);
+			cardLink.appendChild(cardNumber);
 			
-			resultsDiv.appendChild(cardDiv);
+			resultsDiv.appendChild(cardLink);
 
 			
 		}
