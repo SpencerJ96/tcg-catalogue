@@ -21,10 +21,10 @@ async function loadCard() {
 
 	//Create image element and populate. If object has image populate. If not, display error text.
 	if (card.image) {
-	const cardImage = document.createElement("img");
-	cardImage.src = card.image + "/high.webp";
-	cardImage.alt = card.name;
-	detailsDiv.appendChild(cardImage);
+		const cardImage = document.createElement("img");
+		cardImage.src = card.image + "/high.webp";
+		cardImage.alt = card.name;
+		detailsDiv.appendChild(cardImage);
 	} else {
 		const imageError = document.createElement("p");
 		imageError.textContent = "No image available";

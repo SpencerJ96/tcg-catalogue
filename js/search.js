@@ -16,11 +16,11 @@ searchForm.addEventListener("submit", async function (event){
 			cardLink.className = "bg-white rounded-lg shadow p-2 text-center";
 			
 			if (card.image) {
-			const cardImage = document.createElement("img");
-			cardImage.className = "mx-auto";
-			cardImage.src = card.image + "/low.webp";
-			cardImage.alt = card.name;
-			cardLink.appendChild(cardImage); 
+				const cardImage = document.createElement("img");
+				cardImage.className = "mx-auto";
+				cardImage.src = card.image + "/low.webp";
+				cardImage.alt = card.name;
+				cardLink.appendChild(cardImage); 
 			} else {
 				const imageError = document.createElement("p");
 				imageError.textContent = "No image available";
