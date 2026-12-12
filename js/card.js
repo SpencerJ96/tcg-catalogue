@@ -1,3 +1,6 @@
+const detailsDiv = document.getElementById("card-details");
+
+
 const queryString = window.location.search;
 //get the URL Address's query string e.g "?id=xy3-16"
 
@@ -12,7 +15,25 @@ console.log(cardId);
 async function loadCard() {
 	const url = `https://api.tcgdex.net/v2/en/cards/${cardId}`;
 	const response = await fetch(url);
+	
+	//Returns entire card object with properties inside
 	const card = await response.json();
+
+	//Create image element and populate. If object has image populate. If not, display error text.
+	if (card.image) {
+	const cardImage = document.createElement("img");
+	cardImage.src = card.image + "/high.webp";
+	cardImage.alt = card.name;
+	detailsDiv.appendChild(cardImage);
+	} else {
+		const imageError = document.createElement("p");
+		imageError.textContent = "No image available";
+		detailsDiv.appendChild(imageError);
+	}
+
+	const cardName = document.createElement("h2");
+	cardName.textContent = card.name;
+	detailsDiv.appendChild(cardName);
 
 	console.log(card);
 }
