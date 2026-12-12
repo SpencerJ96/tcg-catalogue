@@ -46,7 +46,17 @@ async function loadCard() {
 
 	detailsDiv.append(cardSetName, cardNumber, cardRarity);
 
-
+	if (card.pricing && card.pricing.cardmarket) {
+		
+		const cardPrice = card.pricing.cardmarket.trend; 
+		const cardPriceElement = document.createElement("p");
+		cardPriceElement.textContent = "€" + cardPrice;
+		detailsDiv.appendChild(cardPriceElement);
+	} else {
+		const priceError = document.createElement("p");
+		priceError.textContent = "Price Unavailable";
+		detailsDiv.appendChild(priceError);
+	}
 
 	console.log(card);
 }
