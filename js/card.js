@@ -50,7 +50,7 @@ async function loadCard() {
 		
 		const cardPrice = card.pricing.cardmarket.trend; 
 		const cardPriceElement = document.createElement("p");
-		cardPriceElement.textContent = "€" + cardPrice;
+		cardPriceElement.textContent = "€" + cardPrice.toFixed(2);
 		detailsDiv.appendChild(cardPriceElement);
 	} else {
 		const priceError = document.createElement("p");
