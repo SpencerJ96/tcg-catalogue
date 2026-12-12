@@ -35,6 +35,19 @@ async function loadCard() {
 	cardName.textContent = card.name;
 	detailsDiv.appendChild(cardName);
 
+	const cardSetName = document.createElement("p");
+	cardSetName.textContent = card.set.name;
+	
+	const cardNumber = document.createElement("p");
+	cardNumber.textContent = card.localId + "/" + card.set.cardCount.official;
+
+	const cardRarity = document.createElement("p");
+	cardRarity.textContent = card.rarity;
+
+	detailsDiv.append(cardSetName, cardNumber, cardRarity);
+
+
+
 	console.log(card);
 }
 loadCard();
