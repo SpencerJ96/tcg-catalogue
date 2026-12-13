@@ -28,3 +28,17 @@ function addCard(cardId){
 	saveCollection(collection);
 	
 }
+
+function getCardQuantity (cardId) {
+	const collection = getCollection();
+
+	const existingCard = collection.find(function (item) {
+		return item.cardId === cardId;
+	});
+
+	if (existingCard){
+		return existingCard.quantity;
+	} else{
+		return 0;
+	}
+}
