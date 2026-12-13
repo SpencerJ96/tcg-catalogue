@@ -7,3 +7,8 @@ function getCollection(){
 		return JSON.parse(saved);
 	}
 }
+
+function saveCollection(collection){
+	localStorage.setItem("collection", JSON.stringify(collection));
+}
+
