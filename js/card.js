@@ -62,8 +62,13 @@ async function loadCard() {
 	addButton.textContent = "Add to collection";
 	detailsDiv.appendChild(addButton);
 
+	const ownedText = document.createElement("p");
+	ownedText.textContent = "You own: " + getCardQuantity(card.id);
+	detailsDiv.appendChild(ownedText);
+
 	addButton.addEventListener("click", function(){
 		addCard(card.id);
+		ownedText.textContent = "You own: " + getCardQuantity(card.id);
 	});
 
 	console.log(card);
