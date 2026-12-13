@@ -58,6 +58,14 @@ async function loadCard() {
 		detailsDiv.appendChild(priceError);
 	}
 
+	const addButton = document.createElement("button");
+	addButton.textContent = "Add to collection";
+	detailsDiv.appendChild(addButton);
+
+	addButton.addEventListener("click", function(){
+		addCard(card.id);
+	});
+
 	console.log(card);
 }
 loadCard();
