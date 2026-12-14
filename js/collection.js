@@ -22,7 +22,7 @@ function addCard(cardId){
 	if (existingCard) {
 		existingCard.quantity = existingCard.quantity + 1;
 	} else {
-		collection.push({ cardId: cardId, quantity: 1});
+		collection.push({ cardId: cardId, quantity: 1, dateAdded: new Date().toISOString()});
 	}
 
 	saveCollection(collection);
