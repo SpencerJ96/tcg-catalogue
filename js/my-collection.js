@@ -62,6 +62,7 @@ const grid = document.getElementById("collection-grid");
 
 		const setTile = document.createElement("a");
 		setTile.className = "bg-white rounded-lg shadow p-2 text-center";
+		setTile.href = `set.html?id=${id}`;
 		
 		const setTitle = document.createElement("h2");
 		setTitle.textContent = ownedSetname;
