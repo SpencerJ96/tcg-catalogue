@@ -20,23 +20,29 @@ const grid = document.getElementById("collection-grid");
 		//convert it to JS Object
 		const card = await response.json();
 
-		//If it has a pricing and cardmarket, times its trend by the quantity
-		if (card.pricing && card.pricing.cardmarket){
-			const cardValue = card.pricing.cardmarket.trend * cardQuantity;
-			//total the value
-			total = cardValue + total;
-		}
 
 		//Pull the cards set id, if it doesnt exist already create a JS Object
 		//When an set object is created, its stored under its SetID#
 		//label each set object with its setID.
 		const setId = card.set.id;
 			if (!sets[setId]){
-				sets[setId] = { name: card.set.name, cardSetTotal: card.set.cardCount.official, cardsOwned: 0};
-			}
+				sets[setId] = { name: card.set.name,
+					 			cardSetTotal: card.set.cardCount.official,
+					  			cardsOwned: 0,
+					  			setValue: 0};
+							}
 
 			//Increase its quantity
 		sets[setId].cardsOwned = sets[setId].cardsOwned + 1;
+
+		//If it has a pricing and cardmarket, times its trend by the quantity
+		if (card.pricing && card.pricing.cardmarket){
+			const cardValue = card.pricing.cardmarket.trend * cardQuantity;
+			//total the value
+			total = cardValue + total;
+			
+			sets[setId].setValue = sets[setId].setValue + cardValue;
+		}
 
 		console.log(card);
 	}
@@ -64,7 +70,13 @@ const grid = document.getElementById("collection-grid");
 		const setCount = document.createElement("p");
 		setCount.textContent = ownedSet.cardsOwned + "/" + ownedSet.cardSetTotal;
 		setTile.appendChild(setCount);
+
+		const setWorth = document.createElement("p");
+		setWorth.textContent = "€" + ownedSet.setValue.toFixed(2);
+		setTile.appendChild(setWorth);
 		
+
+
 		const barTracker = document.createElement("div");
 		barTracker.className = "bg-gray-300 rounded-full h-2 mt-2";
 		setTile.appendChild(barTracker);
