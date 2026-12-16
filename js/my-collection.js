@@ -6,6 +6,8 @@ const grid = document.getElementById("collection-grid");
 
 	let total = 0;
 	const sets = {};
+
+
 			//For every card in the collection pull out properties 
 	for (const ownedCard of collection){
 		const cardId = ownedCard.cardId;
@@ -30,8 +32,9 @@ const grid = document.getElementById("collection-grid");
 		//label each set object with its setID.
 		const setId = card.set.id;
 			if (!sets[setId]){
-				sets[setId] = { name: card.set.name, total: card.set.cardCount.official, cardsOwned: 0};
+				sets[setId] = { name: card.set.name, cardSetTotal: card.set.cardCount.official, cardsOwned: 0};
 			}
+
 			//Increase its quantity
 		sets[setId].cardsOwned = sets[setId].cardsOwned + 1;
 
@@ -43,8 +46,10 @@ const grid = document.getElementById("collection-grid");
 	console.log(sets);
 
 	
-	//Loop through each SET OBJECT one at a time, and get its info (name, total and cards owned)
-	//Loop through Set object, passing in the ID
+	//Loop through our Sets object
+	//ID Represents the label for each object inside set
+	//The loop puts whichever current set's label the loop is iterating through into id. (e.g base1 into ID)
+	//Assign ownedSet's value to whatever current set we're looking at by calling set and passing in [id]
 	for (const id in sets) {
 		const ownedSet = sets[id];
 		const ownedSetname = ownedSet.name;
@@ -55,6 +60,12 @@ const grid = document.getElementById("collection-grid");
 		const setTitle = document.createElement("h2");
 		setTitle.textContent = ownedSetname;
 		setTile.appendChild(setTitle);
+
+		const setCount = document.createElement("p");
+		setCount.textContent = ownedSet.cardsOwned + "/" + ownedSet.cardSetTotal;
+		setTile.appendChild(setCount);
+		
+		
 		grid.appendChild(setTile);
 	}
 
