@@ -65,6 +65,14 @@ const grid = document.getElementById("collection-grid");
 		setCount.textContent = ownedSet.cardsOwned + "/" + ownedSet.cardSetTotal;
 		setTile.appendChild(setCount);
 		
+		const barTracker = document.createElement("div");
+		barTracker.className = "bg-gray-300 rounded-full h-2 mt-2";
+		setTile.appendChild(barTracker);
+		const percent = ownedSet.cardsOwned / ownedSet.cardSetTotal * 100; 
+		const barFill = document.createElement("div");
+		barFill.className = "bg-blue-500 rounded-full h-2";
+		barFill.style.width = percent + "%";
+		barTracker.appendChild(barFill);
 		
 		grid.appendChild(setTile);
 	}
