@@ -56,6 +56,26 @@ async function loadSet(){
 			quantityText.textContent = "Owned: " + getCardQuantity(card.id);
 			cardLink.classList.remove("grayscale", "opacity-40");
 		});
+
+		const removeButton = document.createElement("button");
+		removeButton.textContent = "Remove Card From Collection";
+		cardTile.appendChild(removeButton);
+
+		removeButton.addEventListener("click", function(){
+			
+			if (getCardQuantity(card.id) === 0){
+				return;
+			}
+			
+			removeCard(card.id);
+			quantityText.textContent = "Owned: " + getCardQuantity(card.id);
+
+			if (getCardQuantity(card.id) === 0){
+				ownedCount = ownedCount - 1;
+				setProgress.textContent = ownedCount + "/" + setData.cardCount.official + " Collected";
+				cardLink.classList.add("grayscale", "opacity-40");
+			}
+		});
 		
 		cardTile.appendChild(quantityText);
 
