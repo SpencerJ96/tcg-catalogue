@@ -29,6 +29,24 @@ function addCard(cardId){
 	
 }
 
+function removeCard(cardId){
+	const collection = getCollection();
+	
+	const card = collection.find(function (item) {
+		return item.cardId === cardId;
+	});
+
+	if (card){
+		card.quantity = card.quantity - 1;
+	}
+
+	const remaining = collection.filter(function (item) {
+		return item.quantity > 0;
+	});
+
+	saveCollection(remaining);
+}
+
 function getCardQuantity (cardId) {
 	const collection = getCollection();
 
