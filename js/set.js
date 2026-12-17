@@ -15,33 +15,55 @@ async function loadSet(){
 	let ownedCount = 0;
 
 	for (const card of setData.cards) {
-		const cardTile = document.createElement("a");
+		const cardTile = document.createElement("div");
+		const cardLink = document.createElement("a");
 		cardTile.className = "bg-white rounded-lg shadow p-2 text-center";
 
-		cardTile.href = "card.html?id=" + card.id;
+		cardLink.href = "card.html?id=" + card.id;
 
 		if (card.image){
 			const cardImage = document.createElement("img");
 			cardImage.src = card.image + "/low.webp";
 			cardImage.alt = card.name;
-			cardTile.appendChild(cardImage);
+			cardLink.appendChild(cardImage);
 		} else {
 			const imageError = document.createElement("p");
 			imageError.textContent = "Image unavailable";
-			cardTile.appendChild(imageError);
+			cardLink.appendChild(imageError);
 		}
+		cardTile.appendChild(cardLink);
 		
 
 		const quantityOwned = getCardQuantity(card.id);
 			if (quantityOwned === 0){
-				cardTile.classList.add("grayscale", "opacity-40");
+				cardLink.classList.add("grayscale", "opacity-40");
 			} else {
 				ownedCount = ownedCount + 1;
 			}
-			setProgress.textContent = ownedCount + "/" + setData.cardCount.official + " Collected";
+
+		const addButton = document.createElement("button");
+		addButton.textContent = "Add To Your Collection?";
+		cardTile.appendChild(addButton);
+		const quantityText = document.createElement("p");
+		quantityText.textContent = "Owned: " + quantityOwned;
+		
+		addButton.addEventListener("click", function(){
+			addCard(card.id);
+			if (getCardQuantity(card.id) === 1) {
+				ownedCount = ownedCount + 1;
+				setProgress.textContent = ownedCount + "/" + setData.cardCount.official + " Collected";
+			}
+			quantityText.textContent = "Owned: " + getCardQuantity(card.id);
+			cardLink.classList.remove("grayscale", "opacity-40");
+		});
+		
+		cardTile.appendChild(quantityText);
+
 
 		setGrid.appendChild(cardTile);
 	}
+
+	setProgress.textContent = ownedCount + "/" + setData.cardCount.official + " Collected";
 
 	setNameHeading.textContent = setData.name;
 
