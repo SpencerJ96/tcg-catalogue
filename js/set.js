@@ -1,5 +1,6 @@
 const setNameHeading = document.getElementById("set-name");
 const setGrid = document.getElementById("set-grid");
+const setProgress = document.getElementById("set-progress");
 
 
 const queryString = window.location.search;
@@ -10,6 +11,8 @@ async function loadSet(){
 	const url = `https://api.tcgdex.net/v2/en/sets/${setId}`;
 	const response = await fetch (url);
 	const setData = await response.json();
+	
+	let ownedCount = 0;
 
 	for (const card of setData.cards) {
 		const cardTile = document.createElement("a");
@@ -27,19 +30,20 @@ async function loadSet(){
 			imageError.textContent = "Image unavailable";
 			cardTile.appendChild(imageError);
 		}
+		
 
 		const quantityOwned = getCardQuantity(card.id);
 			if (quantityOwned === 0){
 				cardTile.classList.add("grayscale", "opacity-40");
+			} else {
+				ownedCount = ownedCount + 1;
 			}
-
+			setProgress.textContent = ownedCount + "/" + setData.cardCount.official + " Collected";
 
 		setGrid.appendChild(cardTile);
 	}
 
 	setNameHeading.textContent = setData.name;
-
-
 
 	console.log(setData);
 }
