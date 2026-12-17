@@ -1,4 +1,5 @@
 const setNameHeading = document.getElementById("set-name");
+const setGrid = document.getElementById("set-grid");
 
 
 const queryString = window.location.search;
@@ -10,7 +11,28 @@ async function loadSet(){
 	const response = await fetch (url);
 	const setData = await response.json();
 
+	for (const card of setData.cards) {
+		const cardTile = document.createElement("a");
+		cardTile.className = "bg-white rounded-lg shadow p-2 text-center";
+
+		cardTile.href = "card.html?id=" + card.id;
+
+		if (card.image){
+			const cardImage = document.createElement("img");
+			cardImage.src = card.image + "/low.webp";
+			cardImage.alt = card.name;
+			cardTile.appendChild(cardImage);
+		} else {
+			const imageError = document.createElement("p");
+			imageError.textContent = "Image unavailable";
+			cardTile.appendChild(imageError);
+		}
+		setGrid.appendChild(cardTile);
+	}
+
 	setNameHeading.textContent = setData.name;
+
+
 
 	console.log(setData);
 }
