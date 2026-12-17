@@ -27,6 +27,13 @@ async function loadSet(){
 			imageError.textContent = "Image unavailable";
 			cardTile.appendChild(imageError);
 		}
+
+		const quantityOwned = getCardQuantity(card.id);
+			if (quantityOwned === 0){
+				cardTile.classList.add("grayscale", "opacity-40");
+			}
+
+
 		setGrid.appendChild(cardTile);
 	}
 
