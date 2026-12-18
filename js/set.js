@@ -1,6 +1,7 @@
 const setNameHeading = document.getElementById("set-name");
 const setGrid = document.getElementById("set-grid");
 const setProgress = document.getElementById("set-progress");
+const masteredBadge = document.getElementById("mastered-badge");
 
 
 const queryString = window.location.search;
@@ -16,6 +17,11 @@ async function loadSet(){
 
 	function updateProgress(){
 		setProgress.textContent = ownedCount + "/" + setData.cardCount.official + " Collected";
+		 if (ownedCount === setData.cards.length){
+			masteredBadge.classList.remove("hidden");
+		 } else {
+			masteredBadge.classList.add("hidden");
+		 }
 	};
 
 	for (const card of setData.cards) {
