@@ -14,6 +14,10 @@ async function loadSet(){
 	
 	let ownedCount = 0;
 
+	function updateProgress(){
+		setProgress.textContent = ownedCount + "/" + setData.cardCount.official + " Collected";
+	};
+
 	for (const card of setData.cards) {
 		const cardTile = document.createElement("div");
 		const cardLink = document.createElement("a");
@@ -51,7 +55,7 @@ async function loadSet(){
 			addCard(card.id);
 			if (getCardQuantity(card.id) === 1) {
 				ownedCount = ownedCount + 1;
-				setProgress.textContent = ownedCount + "/" + setData.cardCount.official + " Collected";
+				updateProgress();
 			}
 			quantityText.textContent = "Owned: " + getCardQuantity(card.id);
 			cardLink.classList.remove("grayscale", "opacity-40");
@@ -72,7 +76,7 @@ async function loadSet(){
 
 			if (getCardQuantity(card.id) === 0){
 				ownedCount = ownedCount - 1;
-				setProgress.textContent = ownedCount + "/" + setData.cardCount.official + " Collected";
+				updateProgress();
 				cardLink.classList.add("grayscale", "opacity-40");
 			}
 		});
@@ -83,7 +87,7 @@ async function loadSet(){
 		setGrid.appendChild(cardTile);
 	}
 
-	setProgress.textContent = ownedCount + "/" + setData.cardCount.official + " Collected";
+	updateProgress();
 
 	setNameHeading.textContent = setData.name;
 
