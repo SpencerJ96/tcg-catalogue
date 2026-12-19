@@ -2,9 +2,8 @@ const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
 const resultsDiv = document.getElementById("results");
 
-searchForm.addEventListener("submit", async function (event){
-	event.preventDefault();
-	
+
+async function searchCards(){
 	const url = `https://api.tcgdex.net/v2/en/cards?name=${searchInput.value}&pagination:itemsPerPage=20`;
 	const response = await fetch(url);
 	const data = await response.json();
@@ -38,5 +37,23 @@ searchForm.addEventListener("submit", async function (event){
 			resultsDiv.appendChild(cardLink);
 
 			
-		}
+		}		 
+}
+
+searchForm.addEventListener("submit", async function (event){
+	event.preventDefault();
+	searchCards();
+	
+	
 });
+
+const queryString = window.location.search;
+const params = new URLSearchParams(queryString);
+const searchTerm = params.get("q");
+
+if (searchTerm){
+	searchInput.value = searchTerm;
+	searchCards();
+} else {
+	resultsDiv.textContent = "Search for a card to get started!";
+};
