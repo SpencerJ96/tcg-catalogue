@@ -1,31 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>TCG Catalogue</title>
-	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-	<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-	
-	<nav class="flex items-center gap-6 bg-indigo-700 text-white p-4 border-b-4 border-indigo-950">
-		<a href= "index.html" class="text-2xl">TCG Catalogue</a>
-		<a href="collection.html">My Collection</a>
-		<a href="#">Browse Sets</a>
-		<a href="#">Popular Cards</a>
-		<a href="#" class = "ml-auto">Sign in</a>
-	</nav>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TCG Catalogue</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav
+      class="flex items-center gap-6 bg-indigo-700 text-white p-4 border-b-4 border-indigo-950"
+    >
+      <a href="index.html" class="text-2xl">TCG Catalogue</a>
+      <a href="collection.html">My Collection</a>
+      <a href="#">Browse Sets</a>
+      <a href="#">Popular Cards</a>
+      <a href="#" class="ml-auto">Sign in</a>
+    </nav>
 
-	<section>
-		
-		<form action="search.html">
-			<input name="q" placeholder="Search a card here..">
-			<button>Search</button>
-		</form>
+    <section>
+      <div class="flex justify-center gap-12 p-8">
+        <div class="flex flex-col items-center gap-3">
+          <img
+            class="w-48"
+            alt="Blastoise"
+            src="https://assets.tcgdex.net/en/base/base1/2/high.webp"
+          />
 
-	</section>
+          <div class="bg-white border-4 border-indigo-950 rounded-lg p-3">
+            <p class="text-xl">Blastoise</p>
+            <p>€100.00</p>
+            <p class="text-green-600">
+              <span class="inline-block animate-bounce">▲</span> 12%
+            </p>
+          </div>
+        </div>
 
+        <div class="flex flex-col items-center gap-3">
+          <img
+            class="w-48"
+            alt="Charizard"
+            src="https://assets.tcgdex.net/en/base/base1/4/high.webp"
+          />
 
-</body>
+          <div class="bg-white border-4 border-indigo-950 rounded-lg p-3">
+            <p class="text-xl">Charizard</p>
+            <p>€100.00</p>
+            <p class="text-green-600">
+              <span class="inline-block animate-bounce">▲</span> 12%
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center gap-3">
+          <img
+            class="w-48"
+            alt="Venusaur"
+            src="https://assets.tcgdex.net/en/base/base1/15/high.webp"
+          />
+
+          <div class="bg-white border-4 border-indigo-950 rounded-lg p-3">
+            <p class="text-xl">Venusaur</p>
+            <p>€100.00</p>
+            <p class="text-red-600">
+              <span class="inline-block animate-bounce">▼</span> 12%
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <form action="search.html">
+        <input name="q" placeholder="Search a card here.." />
+        <button>Search</button>
+      </form>
+    </section>
+  </body>
 </html>
