@@ -10,7 +10,7 @@ function getPriceChange(cardMarket) {
 }
 
 function getCardFacts(card) {
-  return [card.rarity, card.set.name, "Illustrated by " + card.illustrator];
+  return [card.rarity, card.set.name, "Art by " + card.illustrator];
 }
 
 async function loadFeatured() {
@@ -35,7 +35,8 @@ async function loadFeatured() {
     heroCards.appendChild(cardTile);
 
     const infoBox = document.createElement("div");
-    infoBox.className = "bg-white border-4 border-indigo-950 rounded-lg p-3";
+    infoBox.className =
+      "bg-white border-4 border-indigo-950 rounded-lg p-3 w-48 text-center";
 
     const cardName = document.createElement("p");
     cardName.textContent = data.name;
