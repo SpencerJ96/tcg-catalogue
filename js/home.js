@@ -9,6 +9,10 @@ function getPriceChange(cardMarket) {
   return change;
 }
 
+function getCardFacts(card) {
+  return [card.rarity, card.set.name, "Illustrated by " + card.illustrator];
+}
+
 async function loadFeatured() {
   heroCards.innerHTML = "";
 
@@ -64,6 +68,13 @@ async function loadFeatured() {
     } else {
       cardPrice.textContent = "Card price is unavailable!";
     }
+
+    const factLine = document.createElement("p");
+    factLine.className = "text-sm text-gray-500";
+    const facts = getCardFacts(data);
+    factLine.textContent = facts[0];
+
+    infoBox.appendChild(factLine);
 
     cardTile.appendChild(infoBox);
   }
