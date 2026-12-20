@@ -1,6 +1,14 @@
 const featuredCards = ["base1-2", "base1-4", "base1-15"];
 const heroCards = document.getElementById("hero-cards");
 
+function getPriceChange(cardMarket) {
+  const avg7 = cardMarket.avg7;
+  const avg30 = cardMarket.avg30;
+
+  const change = ((avg7 - avg30) / avg30) * 100;
+  return change;
+}
+
 async function loadFeatured() {
   heroCards.innerHTML = "";
 
@@ -30,14 +38,28 @@ async function loadFeatured() {
     cardName.className = "text-xl";
 
     const cardPrice = document.createElement("p");
+
+    infoBox.appendChild(cardName);
+    infoBox.appendChild(cardPrice);
+
     if (data.pricing && data.pricing.cardmarket) {
       cardPrice.textContent = "€" + data.pricing.cardmarket.trend.toFixed(2);
+      const change = getPriceChange(data.pricing.cardmarket);
+      const priceChange = document.createElement("p");
+
+      if (change >= 0) {
+        priceChange.textContent = "▲ " + change.toFixed(0) + "%";
+        priceChange.className = "text-green-600";
+      } else {
+        priceChange.textContent = "▼ " + Math.abs(change).toFixed(0) + "%";
+        priceChange.className = "text-red-600";
+      }
+
+      infoBox.appendChild(priceChange);
     } else {
       cardPrice.textContent = "Card price is unavailable!";
     }
 
-    infoBox.appendChild(cardName);
-    infoBox.appendChild(cardPrice);
     cardTile.appendChild(infoBox);
   }
 }
