@@ -74,6 +74,15 @@ async function loadFeatured() {
     const facts = getCardFacts(data);
     factLine.textContent = facts[0];
 
+    let factNumber = 0;
+    setInterval(function () {
+      factNumber = factNumber + 1;
+      if (factNumber === facts.length) {
+        factNumber = 0;
+      }
+      factLine.textContent = facts[factNumber];
+    }, 3000);
+
     infoBox.appendChild(factLine);
 
     cardTile.appendChild(infoBox);
