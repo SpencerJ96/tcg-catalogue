@@ -21,6 +21,24 @@ async function loadFeatured() {
 
     cardTile.appendChild(cardImage);
     heroCards.appendChild(cardTile);
+
+    const infoBox = document.createElement("div");
+    infoBox.className = "bg-white border-4 border-indigo-950 rounded-lg p-3";
+
+    const cardName = document.createElement("p");
+    cardName.textContent = data.name;
+    cardName.className = "text-xl";
+
+    const cardPrice = document.createElement("p");
+    if (data.pricing && data.pricing.cardmarket) {
+      cardPrice.textContent = "€" + data.pricing.cardmarket.trend.toFixed(2);
+    } else {
+      cardPrice.textContent = "Card price is unavailable!";
+    }
+
+    infoBox.appendChild(cardName);
+    infoBox.appendChild(cardPrice);
+    cardTile.appendChild(infoBox);
   }
 }
 
