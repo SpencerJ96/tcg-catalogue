@@ -10,7 +10,15 @@ function getPriceChange(cardMarket) {
 }
 
 function getCardFacts(card) {
-  return [card.rarity, card.set.name, "Art by " + card.illustrator];
+  const owned = getCardQuantity(card.id);
+  let ownedFact;
+  if (owned > 0) {
+    ownedFact = "You own: " + owned;
+  } else {
+    ownedFact = "Not in your collection";
+  }
+
+  return [card.rarity, card.set.name, "Art by " + card.illustrator, ownedFact];
 }
 
 async function loadFeatured() {
@@ -71,17 +79,23 @@ async function loadFeatured() {
     }
 
     const factLine = document.createElement("p");
-    factLine.className = "text-sm text-gray-500";
+    factLine.className =
+      "text-sm text-gray-500 transition-opacity duration-500";
     const facts = getCardFacts(data);
     factLine.textContent = facts[0];
 
     let factNumber = 0;
     setInterval(function () {
-      factNumber = factNumber + 1;
-      if (factNumber === facts.length) {
-        factNumber = 0;
-      }
-      factLine.textContent = facts[factNumber];
+      factLine.classList.add("opacity-0");
+
+      setTimeout(function () {
+        factNumber = factNumber + 1;
+        if (factNumber === facts.length) {
+          factNumber = 0;
+        }
+        factLine.textContent = facts[factNumber];
+        factLine.classList.remove("opacity-0");
+      }, 500);
     }, 3000);
 
     infoBox.appendChild(factLine);
