@@ -47,11 +47,16 @@ async function loadFeatured() {
       const change = getPriceChange(data.pricing.cardmarket);
       const priceChange = document.createElement("p");
 
+      const arrow = document.createElement("span");
+      arrow.className = "inline-block animate-bounce";
+
       if (change >= 0) {
-        priceChange.textContent = "▲ " + change.toFixed(0) + "%";
+        arrow.textContent = "▲";
+        priceChange.append(arrow, " " + change.toFixed(0) + "%");
         priceChange.className = "text-green-600";
       } else {
-        priceChange.textContent = "▼ " + Math.abs(change).toFixed(0) + "%";
+        arrow.textContent = "▼";
+        priceChange.append(arrow, " " + Math.abs(change).toFixed(0) + "%");
         priceChange.className = "text-red-600";
       }
 
