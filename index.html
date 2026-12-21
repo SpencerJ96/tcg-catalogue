@@ -18,8 +18,8 @@
       <a href="#" class="ml-auto">Sign in</a>
     </nav>
 
-    <section>
-      <div id="hero-cards" class="flex justify-center gap-12 p-8">
+    <section id="hero" class="relative overflow-hidden bg-indigo-950">
+      <div id="hero-cards" class="flex justify-center gap-12 p-8 relative z-10">
         <div class="flex flex-col items-center gap-3">
           <img
             class="w-48"
@@ -69,7 +69,10 @@
         </div>
       </div>
 
-      <form class="flex justify-center gap-3 p-4" action="search.html">
+      <form
+        class="flex justify-center gap-3 p-4 relative z-10"
+        action="search.html"
+      >
         <input
           name="q"
           class="w-96 bg-white border-4 border-indigo-950 rounded-lg p-2"

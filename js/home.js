@@ -14,6 +14,19 @@ const featuredCards = [
 ];
 const heroCards = document.getElementById("hero-cards");
 
+const hero = document.getElementById("hero");
+
+function makeStars() {
+  for (let i = 0; i < 60; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 2 + "s";
+    hero.appendChild(star);
+  }
+}
+
 function getPriceChange(cardMarket) {
   const avg7 = cardMarket.avg7;
   const avg30 = cardMarket.avg30;
@@ -166,9 +179,11 @@ async function loadFeatured() {
   } //wait till all are done and store them inside cards once complete
   const cards = await Promise.all(requests);
 
+  //Data represents each item inside cards (the 3 fetched cards)
   for (const data of cards) {
     buildTile(data);
   }
 }
 
+makeStars();
 loadFeatured();

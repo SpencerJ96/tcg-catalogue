@@ -26,5 +26,19 @@ button:active {
 
 button {
   color: white;
-  box-shadow: 0 px 0 #1e1b4b;
+  box-shadow: 0 px 4 px #1e1b4b;
+}
+
+.star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: white;
+  animation: twinkle 2s steps(2) infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.1;
+  }
 }
