@@ -89,7 +89,7 @@ function buildTile(data) {
 
   const infoBox = document.createElement("div");
   infoBox.className =
-    "bg-white border-4 border-indigo-950 rounded-lg p-3 w-48 text-center";
+    "bg-indigo-200 border-4 border-indigo-950 rounded-lg p-3 w-48 text-center ring-4 ring-indigo-400";
 
   const cardName = document.createElement("p");
   cardName.textContent = data.name;
