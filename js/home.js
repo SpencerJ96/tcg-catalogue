@@ -1,4 +1,17 @@
-const featuredCards = ["base1-2", "base1-4", "base1-15"];
+const featuredCards = [
+  "base1-2",
+  "base1-4",
+  "base1-15",
+  "base1-58",
+  "base1-10",
+  "base1-16",
+  "neo1-9",
+  "neo4-107",
+  "ex13-100",
+  "sm12-1",
+  "swsh7-215",
+  "sv03.5-199",
+];
 const heroCards = document.getElementById("hero-cards");
 
 function getPriceChange(cardMarket) {
@@ -39,12 +52,22 @@ function pickRandom(list, amount) {
   return picked;
 }
 
+async function fetchCard(cardId) {
+  const url = `https://api.tcgdex.net/v2/en/cards/${cardId}`;
+  const response = await fetch(url);
+  const data = await response.json();
+
+  return data;
+}
+
 async function loadFeatured() {
   heroCards.innerHTML = "";
+
   //get collection
   const collection = getCollection();
   //build empty array
   const ownedIds = [];
+
   //loop through all cards in the collection and push their id to the empty array
   for (const cards of collection) {
     ownedIds.push(cards.cardId); //go into objection in collection and pull out the.cardId property to read later
@@ -60,11 +83,16 @@ async function loadFeatured() {
     heroIds = pickRandom(featuredCards, 3);
   }
 
-  for (const cardsId of heroIds) {
-    const url = `https://api.tcgdex.net/v2/en/cards/${cardsId}`;
-    const response = await fetch(url);
-    const data = await response.json();
+  //All cards now load at the same time
+  const requests = [];
+  //go through heroId
+  for (const cardId of heroIds) {
+    //call Fetch card passing in cardId, store all 3 fetches inside request
+    requests.push(fetchCard(cardId));
+  } //wait till all are done and store them inside cards once complete
+  const cards = await Promise.all(requests);
 
+  for (const data of cards) {
     const cardTile = document.createElement("div");
     cardTile.className = "flex flex-col items-center gap-3";
 
