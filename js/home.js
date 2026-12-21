@@ -21,10 +21,46 @@ function getCardFacts(card) {
   return [card.rarity, card.set.name, "Art by " + card.illustrator, ownedFact];
 }
 
+function pickRandom(list, amount) {
+  //Copy list of cards passed in
+  const pool = list.slice();
+  //create empty array
+  const picked = [];
+  //create a loop that continues until the amount passed is in reached (3)
+  for (let i = 0; i < amount; i++) {
+    //Random no between 0/1 and multiply by list length and round down
+    const position = Math.floor(Math.random() * pool.length);
+    //Push the card Id at that random position into the picked array
+    picked.push(pool[position]);
+    //remove it from the pool so it cant be picked again.
+    pool.splice(position, 1);
+  }
+  //return the array of CardId's
+  return picked;
+}
+
 async function loadFeatured() {
   heroCards.innerHTML = "";
+  //get collection
+  const collection = getCollection();
+  //build empty array
+  const ownedIds = [];
+  //loop through all cards in the collection and push their id to the empty array
+  for (const cards of collection) {
+    ownedIds.push(cards.cardId); //go into objection in collection and pull out the.cardId property to read later
+  }
 
-  for (const cardsId of featuredCards) {
+  let heroIds;
+  //If array length is equal or greater than 3
+  if (ownedIds.length >= 3) {
+    //Run random function passing in owned carry array and amount wanted back
+    heroIds = pickRandom(ownedIds, 3);
+  } else {
+    //If fewer than 3 saved cards in collection pick from featuredCards list
+    heroIds = pickRandom(featuredCards, 3);
+  }
+
+  for (const cardsId of heroIds) {
     const url = `https://api.tcgdex.net/v2/en/cards/${cardsId}`;
     const response = await fetch(url);
     const data = await response.json();
