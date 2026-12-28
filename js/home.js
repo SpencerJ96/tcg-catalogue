@@ -73,6 +73,16 @@ async function fetchCard(cardId) {
   return data;
 }
 
+function loadGlance() {
+  const collection = getCollection();
+  let totalCards = 0;
+
+  for (const item of collection) {
+    totalCards = totalCards + item.quantity;
+  }
+  document.getElementById("glance-cards").textContent = totalCards + " cards";
+}
+
 function buildTile(data) {
   const cardTile = document.createElement("div");
   cardTile.className = "flex flex-col items-center gap-3";
@@ -187,3 +197,4 @@ async function loadFeatured() {
 
 makeStars();
 loadFeatured();
+loadGlance();
