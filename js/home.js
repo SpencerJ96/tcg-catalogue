@@ -77,10 +77,17 @@ function loadGlance() {
   const collection = getCollection();
   let totalCards = 0;
 
+  const setIdList = [];
   for (const item of collection) {
     totalCards = totalCards + item.quantity;
+    const setId = item.cardId.split("-")[0];
+    if (!setIdList.includes(setId)) {
+      setIdList.push(setId);
+    }
   }
   document.getElementById("glance-cards").textContent = totalCards + " cards";
+  document.getElementById("glance-sets").textContent =
+    setIdList.length + " sets";
 }
 
 function buildTile(data) {
