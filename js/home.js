@@ -107,6 +107,8 @@ async function loadGlanceValue() {
   glanceValue.textContent = "€" + total.toFixed(2);
 }
 
+function buildPriceChange(cardMarket) {}
+
 function buildTile(data) {
   const cardTile = document.createElement("div");
   cardTile.className = "flex flex-col items-center gap-3";
@@ -218,10 +220,23 @@ async function loadFeatured() {
     buildTile(data);
   }
 }
+
 function buildMoverRow(card) {
   const moversList = document.getElementById("movers-list");
   const moversRow = document.createElement("div");
-  moversRow.textContent = card.name;
+  moversRow.className = "flex items-center gap-3";
+  const image = document.createElement("img");
+  image.className = "w-12";
+  image.src = card.image + "/low.webp";
+
+  const rowName = document.createElement("p");
+  rowName.textContent = card.name;
+
+  const cardPrice = document.createElement("p");
+  cardPrice.textContent = "€" + card.pricing.cardmarket.trend.toFixed(2);
+  cardPrice.className = "ml-auto";
+
+  moversRow.append(image, rowName, cardPrice);
   moversList.appendChild(moversRow);
 }
 
