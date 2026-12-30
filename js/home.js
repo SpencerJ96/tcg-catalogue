@@ -90,6 +90,23 @@ function loadGlance() {
     setIdList.length + " sets";
 }
 
+async function loadGlanceValue() {
+  const collection = getCollection();
+  const requests = [];
+  for (const item of collection) {
+    requests.push(fetchCard(item.cardId));
+  }
+  const cards = await Promise.all(requests);
+  let total = 0;
+  for (const item of cards) {
+    if (item.pricing && item.pricing.cardmarket) {
+      total = total + item.pricing.cardmarket.trend * getCardQuantity(item.id);
+    }
+  }
+  const glanceValue = document.getElementById("glance-value");
+  glanceValue.textContent = "€" + total.toFixed(2);
+}
+
 function buildTile(data) {
   const cardTile = document.createElement("div");
   cardTile.className = "flex flex-col items-center gap-3";
@@ -201,7 +218,45 @@ async function loadFeatured() {
     buildTile(data);
   }
 }
+function buildMoverRow(card) {
+  const moversList = document.getElementById("movers-list");
+  const moversRow = document.createElement("div");
+  moversRow.textContent = card.name;
+  moversList.appendChild(moversRow);
+}
+
+async function loadMovers() {
+  const collection = getCollection();
+  let moversId = [];
+  const requests = [];
+
+  for (const item of collection) {
+    moversId.push(item.cardId);
+  }
+  if (moversId.length === 0) {
+    moversId = featuredCards;
+  }
+  for (const cardId of moversId) {
+    requests.push(fetchCard(cardId));
+  }
+  const cards = await Promise.all(requests);
+  const pricedCards = cards.filter(
+    (card) => card.pricing && card.pricing.cardmarket,
+  );
+  pricedCards.sort(
+    (a, b) =>
+      Math.abs(getPriceChange(b.pricing.cardmarket)) -
+      Math.abs(getPriceChange(a.pricing.cardmarket)),
+  );
+  const topMovers = pricedCards.slice(0, 5);
+
+  for (const items of topMovers) {
+    buildMoverRow(items);
+  }
+}
 
 makeStars();
 loadFeatured();
 loadGlance();
+loadGlanceValue();
+loadMovers();
