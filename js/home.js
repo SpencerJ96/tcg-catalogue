@@ -35,6 +35,22 @@ function getPriceChange(cardMarket) {
   return change;
 }
 
+function buildPriceChange(cardMarket) {
+  const change = getPriceChange(cardMarket);
+  const priceChange = document.createElement("p");
+  const arrow = document.createElement("span");
+  arrow.className = "inline-block animate-bounce";
+  if (change >= 0) {
+    arrow.textContent = "▲";
+    priceChange.append(arrow, change.toFixed(0) + "%");
+    priceChange.className = "text-green-600";
+  } else {
+    arrow.textContent = "▼";
+    priceChange.append(arrow, Math.abs(change).toFixed(0) + "%");
+    priceChange.className = "text-red-600";
+  }
+  return priceChange;
+}
 function getCardFacts(card) {
   const owned = getCardQuantity(card.id);
   let ownedFact;
@@ -106,8 +122,6 @@ async function loadGlanceValue() {
   const glanceValue = document.getElementById("glance-value");
   glanceValue.textContent = "€" + total.toFixed(2);
 }
-
-function buildPriceChange(cardMarket) {}
 
 function buildTile(data) {
   const cardTile = document.createElement("div");
@@ -224,6 +238,7 @@ async function loadFeatured() {
 function buildMoverRow(card) {
   const moversList = document.getElementById("movers-list");
   const moversRow = document.createElement("div");
+  const priceChange = buildPriceChange(card.pricing.cardmarket);
   moversRow.className = "flex items-center gap-3";
   const image = document.createElement("img");
   image.className = "w-12";
@@ -236,7 +251,7 @@ function buildMoverRow(card) {
   cardPrice.textContent = "€" + card.pricing.cardmarket.trend.toFixed(2);
   cardPrice.className = "ml-auto";
 
-  moversRow.append(image, rowName, cardPrice);
+  moversRow.append(image, rowName, cardPrice, priceChange);
   moversList.appendChild(moversRow);
 }
 
