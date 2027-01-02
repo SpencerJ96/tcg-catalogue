@@ -42,3 +42,13 @@ button {
     opacity: 0.1;
   }
 }
+
+.nudge {
+  animation: nudge 1s infinite;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateX(4px);
+  }
+}
