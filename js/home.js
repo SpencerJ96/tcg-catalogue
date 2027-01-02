@@ -226,19 +226,28 @@ function buildMoverRow(card) {
   const moversList = document.getElementById("movers-list");
   const moversRow = document.createElement("div");
   const priceChange = buildPriceChange(card.pricing.cardmarket);
-  moversRow.className = "flex items-center gap-3";
   const image = document.createElement("img");
+
+  moversRow.className = "flex items-center gap-3";
   image.className = "w-12";
   image.src = card.image + "/low.webp";
-
-  const rowName = document.createElement("p");
-  rowName.textContent = card.name;
 
   const cardPrice = document.createElement("p");
   cardPrice.textContent = "€" + card.pricing.cardmarket.trend.toFixed(2);
   cardPrice.className = "ml-auto";
 
-  moversRow.append(image, rowName, cardPrice, priceChange);
+  const rowName = document.createElement("p");
+  rowName.textContent = card.name;
+
+  const setNumberWrapper = document.createElement("div");
+  const setNumber = document.createElement("p");
+  setNumber.textContent =
+    card.set.name + "  -  " + card.localId + "/" + card.set.cardCount.official;
+  setNumber.className = "text-sm text-gray-600";
+
+  setNumberWrapper.append(rowName, setNumber);
+
+  moversRow.append(image, setNumberWrapper, cardPrice, priceChange);
   moversList.appendChild(moversRow);
 }
 
