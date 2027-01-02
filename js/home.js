@@ -42,11 +42,11 @@ function buildPriceChange(cardMarket) {
   arrow.className = "inline-block animate-bounce";
   if (change >= 0) {
     arrow.textContent = "▲";
-    priceChange.append(arrow, change.toFixed(0) + "%");
+    priceChange.append(arrow, " " + change.toFixed(0) + "%");
     priceChange.className = "text-green-600";
   } else {
     arrow.textContent = "▼";
-    priceChange.append(arrow, Math.abs(change).toFixed(0) + "%");
+    priceChange.append(arrow, " " + Math.abs(change).toFixed(0) + "%");
     priceChange.className = "text-red-600";
   }
   return priceChange;
@@ -152,21 +152,8 @@ function buildTile(data) {
 
   if (data.pricing && data.pricing.cardmarket) {
     cardPrice.textContent = "€" + data.pricing.cardmarket.trend.toFixed(2);
-    const change = getPriceChange(data.pricing.cardmarket);
-    const priceChange = document.createElement("p");
 
-    const arrow = document.createElement("span");
-    arrow.className = "inline-block animate-bounce";
-
-    if (change >= 0) {
-      arrow.textContent = "▲";
-      priceChange.append(arrow, " " + change.toFixed(0) + "%");
-      priceChange.className = "text-green-600";
-    } else {
-      arrow.textContent = "▼";
-      priceChange.append(arrow, " " + Math.abs(change).toFixed(0) + "%");
-      priceChange.className = "text-red-600";
-    }
+    const priceChange = buildPriceChange(data.pricing.cardmarket);
 
     infoBox.appendChild(priceChange);
   } else {
