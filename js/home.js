@@ -232,9 +232,11 @@ function buildMoverRow(card) {
   image.className = "w-12";
   image.src = card.image + "/low.webp";
 
+  const cardPriceWrapper = document.createElement("div");
+  cardPriceWrapper.className = "ml-auto text-right";
   const cardPrice = document.createElement("p");
   cardPrice.textContent = "€" + card.pricing.cardmarket.trend.toFixed(2);
-  cardPrice.className = "ml-auto";
+  cardPriceWrapper.append(cardPrice, priceChange);
 
   const rowName = document.createElement("p");
   rowName.textContent = card.name;
@@ -247,7 +249,7 @@ function buildMoverRow(card) {
 
   setNumberWrapper.append(rowName, setNumber);
 
-  moversRow.append(image, setNumberWrapper, cardPrice, priceChange);
+  moversRow.append(image, setNumberWrapper, cardPriceWrapper);
   moversList.appendChild(moversRow);
 }
 
